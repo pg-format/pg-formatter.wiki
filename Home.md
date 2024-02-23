@@ -1,3 +1,4 @@
 Unicode
 * https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
 * https://jsprimer.net/basic/string-unicode/
+* https://qiita.com/andota05/items/6e15a7bf3fd767ed2041
