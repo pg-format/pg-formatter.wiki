@@ -1,3 +1,7 @@
+See also the repositories:
+* https://github.com/g2glab/pg
+* https://github.com/gbv
+
 Unicode
 * https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
 * https://jsprimer.net/basic/string-unicode/
