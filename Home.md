@@ -1,6 +1,7 @@
 See also the repositories:
 * https://github.com/g2glab/pg
 * https://github.com/gbv/pgraph
+* https://github.com/g2glab/docs-pg
 
 Unicode
 * https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
