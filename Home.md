@@ -9,7 +9,8 @@ Unicode
 * https://qiita.com/andota05/items/6e15a7bf3fd767ed2041
 * https://qiita.com/YusukeHirao/items/2f0fb8d5bbb981101be0
 
-Test PEG
+PEG
 * https://peggyjs.org/online.html
+* https://github.com/peggyjs/peggy/blob/main/examples/json.pegjs
 
 Blank lines containing only spaces or tabs are ignored.
