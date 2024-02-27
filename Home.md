@@ -13,7 +13,8 @@ PEG
 * https://peggyjs.org/online.html
 * https://github.com/peggyjs/peggy/blob/main/examples/json.pegjs
 
-Blank lines containing only spaces or tabs are ignored.
+Comments
+* Blank lines containing only spaces or tabs are ignored.
 
 Other examples of playground
 * https://json-ld.org/playground/
