@@ -16,5 +16,5 @@ PEG
 Comments
 * Blank lines containing only spaces or tabs are ignored.
 
-Other examples of playground
+Other example playground
 * https://json-ld.org/playground/
