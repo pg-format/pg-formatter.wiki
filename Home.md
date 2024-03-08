@@ -1,6 +1,6 @@
 See also the repositories:
 * https://github.com/g2glab/pg
-* https://github.com/gbv/pgraph
+* https://github.com/pg-format/pgraphs
 * https://github.com/g2glab/docs-pg
 
 Unicode
