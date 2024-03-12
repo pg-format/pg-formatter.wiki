@@ -60,6 +60,8 @@ a
 b -> c
 ~~~
 
+Discussion: https://github.com/orgs/pg-format/discussions/31
+
 ### Queries or templates
 
 An expression in parenthesis could be used as identifier, label, property, value:
