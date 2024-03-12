@@ -18,6 +18,60 @@ Possible syntax in PG-JSON(L)
 }
 ~~~
 
-### nested graphy
+### Pathes
 
-Graph hierarchies are 
+Not sure whether this is an addition to the data model or just syntax shortcut to write multiple edges with same labels and properties:
+
+~~~
+a -> b -> c -> d :follows
+~~~
+
+### Hierarchies
+
+Some formats (GraphML, GXL, Dot...) support graph hierarchies or subgraphs.
+
+Possible syntax in PG JSON:
+
+~~~
+a -> {
+  b
+  c -> d
+}
+~~~
+
+or
+
+~~~
+a {
+  b
+  c -> d
+} 
+~~~
+
+### graph attributes
+
+Some formats support graphs having properties also known as attributes. Possible syntax:
+
+~~~
+: tile: "example graph"
+  created: 2014
+
+a
+b -> c
+~~~
+
+### Queries or templates
+
+An expression in parenthesis could be used as identifier, label, property, value:
+
+~~~
+(a:person) -> (b:person) # get all edges between two nodes of label "person" 
+~~~
+
+### Data types
+
+Values could have an additional data type
+
+~~~
+a :person born:"2000"@year
+~~~
