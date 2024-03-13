@@ -1,6 +1,6 @@
 This page lists possible **extensions to PG format** probably not to be included in version 1.0.0:
 
-### hyper-edges
+### Hypergraphs
 
 Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
 
@@ -48,7 +48,7 @@ a {
 } 
 ~~~
 
-### graph attributes
+### Graph attributes
 
 Some formats support graphs having properties also known as attributes. Possible syntax:
 
@@ -62,18 +62,18 @@ b -> c
 
 Discussion: https://github.com/orgs/pg-format/discussions/31
 
-### Queries or templates
-
-An expression in parenthesis could be used as identifier, label, property, value:
-
-~~~
-(a:person) -> (b:person) # get all edges between two nodes of label "person" 
-~~~
-
 ### Data types
 
 Values could have an additional data type
 
 ~~~
 a :person born:"2000"@year
+~~~
+
+### Queries or templates
+
+An expression in parenthesis could be used as identifier, label, property, value:
+
+~~~
+(a:person) -> (b:person) # get all edges between two nodes of label "person" 
 ~~~
