@@ -83,3 +83,19 @@ An expression in parenthesis could be used as identifier, label, property, value
 ~~~
 (a:person) -> (b:person) # get all edges between two nodes of label "person" 
 ~~~
+
+### Node labels/properties within in path
+
+Just an idea for PG syntax extension:
+
+~~~
+(x :person) -> (y: person) :friend
+~~~
+
+as shortcut für
+
+~~~
+x :person
+y: person
+x -> y :friend
+~~~
