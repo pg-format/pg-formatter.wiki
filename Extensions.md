@@ -4,6 +4,8 @@ This page lists possible **extensions to PG format** probably (?) not to be incl
 
 Some graph formats require or allow edges to have their own identifiers. Addition is easy in PG-JSON(L) but edge ids in PG format but syntax in PG format is an open issue.
 
+Discussion at https://github.com/orgs/pg-format/discussions/34
+
 ### Hypergraphs
 
 Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
