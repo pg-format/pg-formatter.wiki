@@ -1,10 +1,14 @@
-This page lists possible **extensions to PG format** probably not to be included in version 1.0.0:
+This page lists possible **extensions to PG format** probably (?) not to be included in version 1.0.0:
+
+### Edge IDs
+
+Some graph formats require or allow edges to have their own identifiers. Addition is easy in PG-JSON(L) but edge ids in PG format but syntax in PG format is an open issue.
 
 ### Hypergraphs
 
 Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
 
-Possible syntax in PG format:
+Possible syntax in PG format (but there may be other ways as well):
 
 ~~~
 << a b c >> :e key:value  # hyperedge connecting a,b,c with label e and property
