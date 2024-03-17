@@ -1,7 +1,10 @@
 See also the repositories:
 * https://github.com/g2glab/pg
 * https://github.com/pg-format/pgraphs
+  * [pg-format.md](https://github.com/pg-format/pgraphs/blob/main/docs/pg-format.md) for draft
+  * [pg-format.pg](https://github.com/pg-format/pgraphs/blob/main/docs/pg-format.pg) for a PG file describing the format with examples
 * https://github.com/g2glab/docs-pg
+  * [PG (v0.4) serialization](https://pg-format.readthedocs.io/en/0.4/contents/reference.html#serialization)
 
 Unicode
 * https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
