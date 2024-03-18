@@ -1,6 +1,7 @@
 See also the repositories:
 * https://github.com/g2glab/pg
 * https://github.com/pg-format/pgraphs
+  * [pg-grammar.md](https://github.com/pg-format/pgraphs/blob/main/docs/pg-grammar.md) 
   * [pg-format.pg](https://github.com/pg-format/pgraphs/blob/main/docs/pg-format.pg) for a PG file describing the format with examples
 * https://github.com/pg-format/specification
 * https://github.com/g2glab/docs-pg
