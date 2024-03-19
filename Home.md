@@ -1,8 +1,9 @@
 See also the repositories:
 * https://github.com/g2glab/pg
 * https://github.com/pg-format/pgraphs
-  * [pg-grammar.md](https://github.com/pg-format/pgraphs/blob/main/docs/pg-grammar.md) 
-  * [pg-format.pg](https://github.com/pg-format/pgraphs/blob/main/docs/pg-format.pg) for a PG file describing the format with examples
+  * [Peggy grammar](https://github.com/pg-format/pgraphs/blob/main/src/format/pg/grammar.pegjs)
+  * [Railroad diagram](https://github.com/pg-format/pgraphs/blob/main/docs/pg-grammar.md) generated from this grammar
+  * [A PG file](https://github.com/pg-format/pgraphs/blob/main/docs/pg-format.pg) describing the format with examples
 * https://github.com/pg-format/specification
 * https://github.com/g2glab/docs-pg
   * [PG (v0.4) serialization](https://pg-format.readthedocs.io/en/0.4/contents/reference.html#serialization)
