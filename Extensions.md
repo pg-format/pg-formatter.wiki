@@ -6,24 +6,6 @@ Some graph formats require or allow edges to have their own identifiers. Additio
 
 Discussion at https://github.com/orgs/pg-format/discussions/34
 
-### Hypergraphs
-
-Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
-
-Possible syntax in PG format (but there may be other ways as well):
-
-~~~
-<< a b c >> :e key:value  # hyperedge connecting a,b,c with label e and property
-~~~
-
-Possible syntax in PG-JSON(L)
-
-~~~json
-{
-  "connects": [ "a", "b", "c" ], "labels": [ "e" ], "properties": { "key": [ "value" ] }
-}
-~~~
-
 ### Pathes
 
 Not sure whether this is an addition to the data model or just syntax shortcut to write multiple edges with same labels and properties:
@@ -45,23 +27,23 @@ b <- a # equivalent
 
 Some formats (GraphML, GXL, Dot...) support graph hierarchies or subgraphs.
 
-Possible syntax in PG JSON:
+Possible syntax in PG-JSONL:
 
 ~~~
-a -> {
-  b
-  c -> d
+a -> b
+b {
+  c ->
+    d # line folding getting tricky!
 }
 ~~~
 
-or
+Possible syntax in PG-JSONL:
 
 ~~~
-a {
-  b
-  c -> d
-} 
+{"type":"node","id":"c","parents":["b"]}
 ~~~
+
+Most formats only allow one parent to establish mono-hierarchy but at least [GEXF supports mulit-hierarchy](https://gexf.net/phylogeny.html)!
 
 ### Graph attributes
 
@@ -75,6 +57,25 @@ a
 b -> c
 ~~~
 
+Possible syntax in PG-JSON
+
+~~~json
+{
+  "properties": {
+    "title": ["example graph"],
+    "created": [2014]
+  },
+  "nodes": [...],
+  "edges": [...]  
+}
+~~~
+
+Possible syntax in PG-JSONL
+
+~~~json
+{"type":"graph","properties":{"created": [2014],"title": ["example graph"]}
+~~~
+
 Discussion: https://github.com/orgs/pg-format/discussions/31
 
 ### Data types
@@ -83,6 +84,24 @@ Values could have an additional data type
 
 ~~~
 a :person born:"2000"@year
+~~~
+
+### Hypergraphs
+
+Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
+
+Possible syntax in PG format (but there may be other ways as well):
+
+~~~
+<< a b c >> :e key:value  # hyperedge connecting a,b,c with label e and property
+~~~
+
+Possible syntax in PG-JSON(L)
+
+~~~json
+{
+  "connects": [ "a", "b", "c" ], "labels": [ "e" ], "properties": { "key": [ "value" ] }
+}
 ~~~
 
 ### Queries or templates
