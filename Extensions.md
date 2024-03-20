@@ -32,6 +32,15 @@ Not sure whether this is an addition to the data model or just syntax shortcut t
 a -> b -> c -> d :follows
 ~~~
 
+### Reverse direction
+
+No change to data model but pg syntax. Allow reverse direction, as known in Cypher but not allowed in most other graph formats:
+
+~~~
+a -> b
+b <- a # equivalent
+~~~
+
 ### Hierarchies
 
 Some formats (GraphML, GXL, Dot...) support graph hierarchies or subgraphs.
