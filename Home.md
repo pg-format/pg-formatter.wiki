@@ -18,9 +18,5 @@ PEG
 * https://peggyjs.org/online.html
 * https://github.com/peggyjs/peggy/blob/main/examples/json.pegjs
 
-Comments
-* Blank lines containing only spaces or tabs are ignored.
-* The web application is about PG format and not limited to its formatting. It also shows syntax errors, so it's a validator, and it could be extended to simple graph visualization. 
-
 Other example playground
 * https://json-ld.org/playground/
