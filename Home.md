@@ -17,6 +17,7 @@ Unicode
 * https://jsprimer.net/basic/string-unicode/
 * https://qiita.com/andota05/items/6e15a7bf3fd767ed2041
 * https://qiita.com/YusukeHirao/items/2f0fb8d5bbb981101be0
+* https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Lexical_grammar
 
 Other example playground
 * https://json-ld.org/playground/
