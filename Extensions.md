@@ -134,6 +134,10 @@ Possible syntax in PG-JSON(L)
 }
 ~~~
 
+### Graph schemas
+
+Some formats require or allow schemas (set of allowed/required properties/labels, cardinality...). A schema could be given with graph attributes or with a custom syntax.
+
 ### Queries or templates
 
 An expression in parenthesis could be used as identifier, label, property, value:
