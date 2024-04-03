@@ -2,7 +2,11 @@ This page lists possible **extensions to PG format** probably (?) not to be incl
 
 ### Edge IDs
 
-Some graph formats require or allow edges to have their own identifiers. Addition is easy in PG-JSON(L) but edge ids in PG format but syntax in PG format is an open issue.
+Some graph formats require or allow edges to have their own identifiers. Addition is easy in PG-JSON(L) but edge ids in PG format is an open issue. For instance this could work but can easily be misread:
+
+~~~
+a b -> c # edge b -> c with id "a"
+~~~
 
 Discussion at https://github.com/orgs/pg-format/discussions/34
 
@@ -33,14 +37,26 @@ Possible syntax in PG-JSONL:
 a -> b
 b {
   c ->
-    d # line folding getting tricky!
+    a # line folding getting tricky!
 }
 ~~~
 
-Possible syntax in PG-JSONL:
+Possible syntax in PG-JSON (part of the graph):
 
+~~~json
+{
+  "nodes" {
+    { "id": "a", "labels": [], "properties": {} },
+    { "id": "b", "labels": [], "properties": {} },
+    { "id": "b", "labels": [], "properties": {}, "parents": ["b"] }
+  }
+}
 ~~~
-{"type":"node","id":"c","parents":["b"]}
+
+Possible syntax in PG-JSONL (part of the graph):
+
+~~~json
+{"type":"node", "id":"c", "labels":[], "properties":{}, "parents":["b"]}
 ~~~
 
 Most formats only allow one parent to establish mono-hierarchy but at least [GEXF supports mulit-hierarchy](https://gexf.net/phylogeny.html)!
@@ -84,6 +100,20 @@ Values could have an additional data type
 
 ~~~
 a :person born:"2000"@year
+~~~
+
+Possible encoding in PG-JSON(L):
+
+~~~json
+{
+  "id": "a",
+  "labels": ["person"],
+  "properties": {
+    "born": [
+      { "value": "2000", "type": "year" }
+    ]
+  }
+}
 ~~~
 
 ### Hypergraphs
