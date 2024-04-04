@@ -1,16 +1,16 @@
-* `0`〜`1F` control characters
-* `20`〜`D7FF` characters
-* `D800`〜`DBFF` leading surrogate
-* `DC00`〜`DFFF` trailing surrogate
-* `FEFF` byte order mark
+Basic Multilingual Plane: `0`〜`FFFF` 
+* `0`〜`1F`: control characters
+* `20`〜`D7FF`: characters
+* `D800`〜`DBFF`: leading surrogate
+* `DC00`〜`DFFF`: trailing surrogate
+* `FEFF`: byte order mark
 
 Specials
-* `FFFD` replacement　character
-* `FFFE` noncharacter
-* `FFFF`　noncharacter
+* `FFFD`: replacement character
+* `FFFE`: noncharacter
+* `FFFF`:　noncharacter
 
-Supplementary planes
-* `10000`　〜 `10FFFF`
+Supplementary planes: `10000`〜`10FFFF`
 
 Ref.
 * https://en.wikipedia.org/wiki/Specials_(Unicode_block)
