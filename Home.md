@@ -8,7 +8,7 @@ See also the repositories:
 * https://github.com/g2glab/docs-pg
   * [PG (v0.4) serialization](https://pg-format.readthedocs.io/en/0.4/contents/reference.html#serialization)
 
-Peggy
+About Peggy
 * https://peggyjs.org/online.html
 * https://github.com/peggyjs/peggy/blob/main/examples/json.pegjs
 
