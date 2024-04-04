@@ -12,13 +12,5 @@ Peggy
 * https://peggyjs.org/online.html
 * https://github.com/peggyjs/peggy/blob/main/examples/json.pegjs
 
-Unicode
-* https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
-* https://jsprimer.net/basic/string-unicode/
-* https://qiita.com/andota05/items/6e15a7bf3fd767ed2041
-* https://qiita.com/YusukeHirao/items/2f0fb8d5bbb981101be0
-* https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Lexical_grammar
-* see also Scalar in JSON (RFC 7159)
-
 Other example playground
 * https://json-ld.org/playground/
