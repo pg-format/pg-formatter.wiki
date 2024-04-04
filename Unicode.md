@@ -1,3 +1,4 @@
+Basic
 * `0`〜`1F` control characters
 * `20`〜`D7FF` characters
 * `D800`〜`DBFF` leading surrogate
