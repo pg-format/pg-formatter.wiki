@@ -18,3 +18,9 @@ Ref.
 * https://vividcode.hatenablog.com/entry/unicode/surrogate-pair
 * https://www.amazon.co.jp/exec/obidos/ASIN/477414164X/hnbka-22/
 * https://cam-inc.co.jp/p/techblog/676704396486116393
+* see also Scalar in JSON (RFC 7159)
+* https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape
+* https://jsprimer.net/basic/string-unicode/
+* https://qiita.com/andota05/items/6e15a7bf3fd767ed2041
+* https://qiita.com/YusukeHirao/items/2f0fb8d5bbb981101be0
+* https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Lexical_grammar
