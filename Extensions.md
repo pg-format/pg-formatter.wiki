@@ -136,7 +136,29 @@ Possible syntax in PG-JSON(L)
 
 ### Graph schemas
 
-Some formats require or allow schemas (set of allowed/required properties/labels, cardinality...). A schema could be given with graph attributes or with a custom syntax.
+Some formats require or allow schemas (set of allowed/required properties/labels, cardinality...). A schema could be given with graph attributes or with a custom syntax. Graph schemas are required by several database systems, e.g. the Graph Query Language (GQL) [ISO/IEC 39075:2024](https://www.iso.org/standard/76120.html) supports two syntax forms [as described here](http://www.jcc.com/resources/jcc-blogs-menu/blog-database-dreams/122-property-graph-standards-update-july-2020). Possible syntax in PG format for the example given there:
+
+~~~
+<<
+  Person: :Person :TaxPayer name:STRING dob:DATE taxNo:STRING
+  City    :City             name:STRING state:STRING country:STRING
+  Company :Company          name:STRING description:STRING
+
+  # Edge identifiers are optional but included here
+  LivesIn:        Person  -> City :LIVES_IN        since:DATE
+  HeadquartersIn: Company -> City :HEADQUARTERS_IN since:DATE
+  WorksFor:       Person  -> Company :WORKS_FOR    since:DATE
+  MarriedTo:      Person -- Person :MARRIED_TO     since:DATE until:DATE
+>>
+~~~
+
+Schemas should also be able to express key properties, e.g. like this:
+
+~~~
+<< Person :Person name:STRING id:ID-STRING >>
+~~~
+
+See [Neo4J CSV Header files](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#import-tool-header-format) for another example of simple schema format.
 
 ### Queries or templates
 
