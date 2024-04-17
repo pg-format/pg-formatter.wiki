@@ -120,10 +120,13 @@ Possible encoding in PG-JSON(L):
 
 Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a muti-edge allows to connect more than two nodes.
 
-Possible syntax in PG format (but there may be other ways as well):
+Some possible syntax variants in PG format:
 
 ~~~
-<< a b c >> :e key:value  # hyperedge connecting a,b,c with label e and property
+(a b) -> (c) :e key:value  # directed hyperedge from a and b to c
+(a b c) :e key:value       # undirected hyperedge connecting a b c
+[a b] -> [c] :e key:value  # directed hyperedge from a and b to c
+[a b c] :e key:value       # undirected hyperedge connecting a b c
 ~~~
 
 Possible syntax in PG-JSON(L)
@@ -131,6 +134,9 @@ Possible syntax in PG-JSON(L)
 ~~~json
 {
   "connects": [ "a", "b", "c" ], "labels": [ "e" ], "properties": { "key": [ "value" ] }
+}
+{
+  "from": [ "a", "b" ], "to": [ "c" ], "labels": [ "e" ], "properties": { "key": [ "value" ] }
 }
 ~~~
 
