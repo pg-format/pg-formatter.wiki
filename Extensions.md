@@ -1,15 +1,5 @@
 This page lists possible **extensions to PG format** probably (?) not to be included in version 1.0.0:
 
-### Edge IDs
-
-Some graph formats require or allow edges to have their own identifiers. Addition is easy in PG-JSON(L) but edge ids in PG format is an open issue. For instance this could work but can easily be misread:
-
-~~~
-a b -> c # edge b -> c with id "a"
-~~~
-
-Discussion at https://github.com/orgs/pg-format/discussions/34
-
 ### Pathes
 
 Not sure whether this is an addition to the data model or just syntax shortcut to write multiple edges with same labels and properties:
@@ -39,6 +29,16 @@ b {
   c ->
     a # line folding getting tricky!
 }
+~~~
+
+or
+
+~~~
+a -> b
+b {{
+  c ->
+    a # line folding getting tricky!
+}}
 ~~~
 
 Possible syntax in PG-JSON (part of the graph):
@@ -123,10 +123,12 @@ Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a mu
 Some possible syntax variants in PG format:
 
 ~~~
-(a b) -> (c) :e key:value  # directed hyperedge from a and b to c
-(a b c) :e key:value       # undirected hyperedge connecting a b c
-[a b] -> [c] :e key:value  # directed hyperedge from a and b to c
-[a b c] :e key:value       # undirected hyperedge connecting a b c
+{a b} -> {c} :e key:value  # directed hyperedge from a and b to c
+{a b c} :e key:value       # undirected hyperedge connecting a b c
+\a b\ -> \c\ :e key:value  # directed hyperedge from a and b to c
+\a b c\ :e key:value       # undirected hyperedge connecting a b c
+<a b> -> <c> :e key:value  # directed hyperedge from a and b to c
+<a b c> :e key:value       # undirected hyperedge connecting a b c
 ~~~
 
 Possible syntax in PG-JSON(L)
@@ -180,6 +182,8 @@ Just an idea for PG syntax extension:
 
 ~~~
 (x :person) -> (y: person) :friend
+x :person -> y :person # is the last :person label of y or of the edge?
+x :person -[:edge]-> y :person # alternative form
 ~~~
 
 as shortcut für
