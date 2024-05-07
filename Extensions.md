@@ -1,21 +1,9 @@
-This page lists possible **extensions to PG format** probably (?) not to be included in version 1.0.0:
+This page lists possible **extensions to PG format** probably not to be included in version 1.0.0 of [the PG specification](https://pg-format.github.io/specification/):
 
-### Pathes
+* [model extensions](#model-extensions)
+* [PG syntax extensions](#pg-syntax-extensions)
 
-Not sure whether this is an addition to the data model or just syntax shortcut to write multiple edges with same labels and properties:
-
-~~~
-a -> b -> c -> d :follows
-~~~
-
-### Reverse direction
-
-No change to data model but pg syntax. Allow reverse direction, as known in Cypher but not allowed in most other graph formats:
-
-~~~
-a -> b
-b <- a # equivalent
-~~~
+## Model extensions
 
 ### Hierarchies
 
@@ -29,16 +17,6 @@ b {
   c ->
     a # line folding getting tricky!
 }
-~~~
-
-or
-
-~~~
-a -> b
-b {{
-  c ->
-    a # line folding getting tricky!
-}}
 ~~~
 
 Possible syntax in PG-JSON (part of the graph):
@@ -99,7 +77,7 @@ Discussion: https://github.com/orgs/pg-format/discussions/31
 Values could have an additional data type
 
 ~~~
-a :person born:"2000"@year
+a :person born:"2000"^year
 ~~~
 
 Possible encoding in PG-JSON(L):
@@ -123,13 +101,13 @@ Some formats (GraphML, GXL) support multi-edges also known as hyper-graphs: a mu
 Some possible syntax variants in PG format:
 
 ~~~
-{a b} -> {c} :e key:value  # directed hyperedge from a and b to c
-{a b c} :e key:value       # undirected hyperedge connecting a b c
-\a b\ -> \c\ :e key:value  # directed hyperedge from a and b to c
-\a b c\ :e key:value       # undirected hyperedge connecting a b c
-<a b> -> <c> :e key:value  # directed hyperedge from a and b to c
-<a b c> :e key:value       # undirected hyperedge connecting a b c
+a\b -> c :e key:value      # directed hyperedge from a and b to c
+a\b\c :e key:value         # undirected hyperedge connecting a b c
+a|b -> c :e key:value      # directed hyperedge from a and b to c
+a|b|c :e key:value         # undirected hyperedge connecting a b c
 ~~~
+
+Either `\` or `|` can be used as statement separator, the other in hyperedges.
 
 Possible syntax in PG-JSON(L)
 
@@ -168,6 +146,34 @@ Schemas should also be able to express key properties, e.g. like this:
 
 See [Neo4J CSV Header files](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#import-tool-header-format) for another example of simple schema format.
 
+## PG syntax extensions
+
+### Statement separator
+
+Multiple statements in one line:
+
+~~~
+a | b -> c | d -> e
+a \ b -> c \ d -> e
+~~~
+
+### Pathes
+
+Not sure whether this is an addition to the data model or just syntax shortcut to write multiple edges with same labels and properties:
+
+~~~
+a -> b -> c -> d :follows
+~~~
+
+### Reverse direction
+
+No change to data model but pg syntax. Allow reverse direction, as known in Cypher but not allowed in most other graph formats:
+
+~~~
+a -> b
+b <- a # equivalent
+~~~
+
 ### Queries or templates
 
 An expression in parenthesis could be used as identifier, label, property, value:
@@ -175,6 +181,8 @@ An expression in parenthesis could be used as identifier, label, property, value
 ~~~
 (a:person) -> (b:person) # get all edges between two nodes of label "person" 
 ~~~
+
+Problem: `()` are no reserved characters.
 
 ### Node labels/properties within in path
 
@@ -193,3 +201,5 @@ x :person
 y: person
 x -> y :friend
 ~~~
+
+Problem: `()[]` are no reserved characters.
