@@ -51,6 +51,13 @@ a
 b -> c
 ~~~
 
+or 
+
+~~~
+^title: "example graph"
+^created: 2024
+~~~
+
 Possible syntax in PG-JSON
 
 ~~~json
@@ -107,7 +114,7 @@ a|b -> c :e key:value      # directed hyperedge from a and b to c
 a|b|c :e key:value         # undirected hyperedge connecting a b c
 ~~~
 
-Either `\` or `|` can be used as statement separator, the other in hyperedges.
+Either `\` or `|` can be used as statement separator, the other in hyper-edges.
 
 Possible syntax in PG-JSON(L)
 
@@ -173,6 +180,10 @@ No change to data model but pg syntax. Allow reverse direction, as known in Cyph
 a -> b
 b <- a # equivalent
 ~~~
+
+### Verbatim strings
+
+With `` ` `` and no escape sequences like defined in CommonMark syntax.
 
 ### Queries or templates
 
