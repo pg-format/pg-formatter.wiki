@@ -46,6 +46,7 @@ Some formats support graphs having properties also known as attributes. Possible
 ~~~
 : tile: "example graph"
   created: 2014
+: "url": http://example.org/
 
 a
 b -> c
@@ -56,6 +57,7 @@ or
 ~~~
 ^title: "example graph"
 ^created: 2024
+^"url": http://example.org/
 ~~~
 
 Possible syntax in PG-JSON
