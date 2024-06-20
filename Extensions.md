@@ -155,6 +155,8 @@ Schemas should also be able to express key properties, e.g. like this:
 
 See [Neo4J CSV Header files](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#import-tool-header-format) for another example of simple schema format.
 
+The schema would just be an additional `schema` key in PG-JSON, holding a graph of its own.
+
 ## PG syntax extensions
 
 ### Statement separator
