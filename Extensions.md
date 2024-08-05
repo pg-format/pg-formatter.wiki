@@ -19,6 +19,17 @@ b {
 }
 ~~~
 
+or
+
+~~~
+a -> b
+
+>> GRAPH b
+c ->
+ a
+>>
+~~~
+
 Possible syntax in PG-JSON (part of the graph):
 
 ~~~json
@@ -58,6 +69,18 @@ or
 ^title: "example graph"
 ^created: 2024
 ^"url": http://example.org/
+~~~
+
+or 
+
+~~~
+>> ABOUT
+
+title: "example graph"
+created: 2024
+"url": http://example.org/
+
+>> GRAPH
 ~~~
 
 Possible syntax in PG-JSON
@@ -112,11 +135,8 @@ Some possible syntax variants in PG format:
 ~~~
 a\b -> c :e key:value      # directed hyperedge from a and b to c
 a\b\c :e key:value         # undirected hyperedge connecting a b c
-a|b -> c :e key:value      # directed hyperedge from a and b to c
-a|b|c :e key:value         # undirected hyperedge connecting a b c
+a \ b \ c :e key:value     # same with spaces
 ~~~
-
-Either `\` or `|` can be used as statement separator, the other in hyper-edges.
 
 Possible syntax in PG-JSON(L)
 
@@ -151,6 +171,15 @@ Schemas should also be able to express key properties, e.g. like this:
 
 ~~~
 << Person :Person name:STRING id:ID-STRING >>
+~~~
+
+Alternative syntax:
+
+~~~
+>> SCHEMA
+...
+
+>> GRAPH
 ~~~
 
 See [Neo4J CSV Header files](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#import-tool-header-format) for another example of simple schema format.
