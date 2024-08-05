@@ -165,7 +165,13 @@ Multiple statements in one line:
 
 ~~~
 a | b -> c | d -> e
-a \ b -> c \ d -> e
+~~~
+
+### Inline edge labels
+
+~~~
+a -:type-> b   # same as:  a -> b :type
+a -:type b     # same as:  a -- b :type
 ~~~
 
 ### Pathes
