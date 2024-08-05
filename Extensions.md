@@ -170,8 +170,12 @@ a | b -> c | d -> e
 ### Inline edge labels
 
 ~~~
-a -:type-> b   # same as:  a -> b :type
-a -:type b     # same as:  a -- b :type
+a -:type-> b    # same as:  a -> b :type
+a - :type -> b  # dito
+a -:type--> b   # same as:  a -> b- :type
+
+a -:type- b     # same as:  a -- b :type
+a -:type-- b    # same as:  a -- b- :type
 ~~~
 
 ### Pathes
