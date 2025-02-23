@@ -7,6 +7,8 @@ This page lists possible **extensions to PG format** probably not to be included
 
 ### Hierarchies
 
+See issue <https://github.com/pg-format/specification/issues/21>
+
 Some formats (GraphML, GXL, Dot...) support graph hierarchies or subgraphs.
 
 Possible syntax in PG-JSONL:
